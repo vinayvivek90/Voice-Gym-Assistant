@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Voice Gym Coach</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#10171e">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1f4;--card:#fff;--ink:#16202a;--mute:#5d6b78;--acc:#d9480f;--accink:#fff;--line:#d5dce2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -122,6 +124,7 @@ $("start").onclick=async()=>{ex=parse(plan[day]);if(!ex.length){alert("Add at le
   announce("Starting "+day+" workout. "+ex.length+" exercises.")};
 $("done").onclick=()=>{if(phase==="work")doneSet();else endRest()};
 $("skip").onclick=endRest;$("repeat").onclick=()=>announce();$("end").onclick=()=>stop("Workout ended.");
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
 </html>
